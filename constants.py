@@ -21,12 +21,12 @@ ERROR_MESSAGE_NOT_SUPPORTED_IN_MELO_TTS = "The selected language is not supporte
 ERROR_MESSAGE_READING_PDF = "Error reading the PDF file"
 ERROR_MESSAGE_TOO_LONG = "The total content is too long. Please ensure the combined text from PDFs and URL is fewer than {CHARACTER_LIMIT} characters."
 
-# Ollama / Local Model constants
-FIREWORKS_API_KEY = "ollama" # Not needed for local but kept for compatibility
-FIREWORKS_MAX_TOKENS = 16_384
-FIREWORKS_MODEL_ID = "google/gemma-4-e2b-SCAR" # Using your SCAR reasoning model
-FIREWORKS_TEMPERATURE = 0.1
-LOCAL_BASE_URL = "http://localhost:11434/v1"
+# NVIDIA API constants
+NVIDIA_API_KEY = os.environ.get("NVIDIA_API_KEY", "")
+NVIDIA_MAX_TOKENS = 4096
+NVIDIA_MODEL_ID = "meta/llama-3.1-70b-instruct"
+NVIDIA_TEMPERATURE = 0.1
+NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
 
 # MeloTTS
 MELO_API_NAME = "/synthesize"
@@ -79,7 +79,7 @@ UI_DESCRIPTION = """
 Generate Podcasts from PDFs using open-source AI.
 
 Built with:
-- [Llama 3.3 70B 🦙](https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct) via [Fireworks AI 🎆](https://fireworks.ai/) and [Instructor 📐](https://github.com/instructor-ai/instructor) 
+- [Llama 3.1 70B 🦙](https://build.nvidia.com/meta/llama-3_1-70b-instruct) via [NVIDIA API 🟩](https://build.nvidia.com/) and [Instructor 📐](https://github.com/instructor-ai/instructor)
 - [MeloTTS 🐚](https://huggingface.co/myshell-ai/MeloTTS-English)
 - [Bark 🐶](https://huggingface.co/suno/bark)
 - [Jina Reader 🔍](https://jina.ai/reader/)

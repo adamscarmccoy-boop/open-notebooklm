@@ -19,18 +19,17 @@ from typing import Any, Union
 import instructor
 import requests
 from bark import SAMPLE_RATE, generate_audio, preload_models
-from fireworks.client import Fireworks
 from gradio_client import Client
 from scipy.io.wavfile import write as write_wav
 
 # Local imports
 from openai import OpenAI
 from constants import (
-    FIREWORKS_API_KEY,
-    FIREWORKS_MODEL_ID,
-    FIREWORKS_MAX_TOKENS,
-    FIREWORKS_TEMPERATURE,
-    LOCAL_BASE_URL,
+    NVIDIA_API_KEY,
+    NVIDIA_MODEL_ID,
+    NVIDIA_MAX_TOKENS,
+    NVIDIA_TEMPERATURE,
+    NVIDIA_BASE_URL,
     MELO_API_NAME,
     MELO_TTS_SPACES_ID,
     MELO_RETRY_ATTEMPTS,
@@ -41,8 +40,8 @@ from constants import (
 )
 from schema import ShortDialogue, MediumDialogue
 
-# Initialize Local Client for Gemma
-client = OpenAI(base_url=LOCAL_BASE_URL, api_key=FIREWORKS_API_KEY)
+# Initialize Client for NVIDIA API
+client = OpenAI(base_url=NVIDIA_BASE_URL, api_key=NVIDIA_API_KEY)
 client = instructor.from_openai(client)
 
 # Initialize Hugging Face client
@@ -76,9 +75,9 @@ def call_llm(system_prompt: str, text: str, dialogue_format: Any) -> Any:
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": text},
         ],
-        model=FIREWORKS_MODEL_ID,
-        max_tokens=FIREWORKS_MAX_TOKENS,
-        temperature=FIREWORKS_TEMPERATURE,
+        model=NVIDIA_MODEL_ID,
+        max_tokens=NVIDIA_MAX_TOKENS,
+        temperature=NVIDIA_TEMPERATURE,
         response_model=dialogue_format,
     )
     return response
